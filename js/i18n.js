@@ -21,8 +21,8 @@ const I18n = (() => {
       'race.timedLaunch': 'Bel tempismo!', 'race.launchCue': 'SALTA',
       'res.launchOne': '1 salto a tempo', 'res.launchMany': '{n} salti a tempo',
       'draw.firstTip': 'Disegna un anello con un solo gesto e chiudilo vicino al punto di partenza. Le forme irregolari hanno vantaggi su alcuni ostacoli.', 'res.newBest': 'Nuovo record personale', 'res.best': 'Il tuo record su questa pista', 
-      'menu.credit': 'Ideato e sviluppato da', 'menu.sub': 'Disegna la tua ruota e affronta ostacoli dinamici.<br>Sfida fino a 4 amici in tempo reale (5 giocatori in tutto).',
-      'menu.name': 'Il tuo nome', 'menu.name.ph': 'Inserisci il nome...', 'menu.host': 'Crea Nuova Gara', 'share.btn': 'Invita', 'sound.all': 'Musica ed effetti', 'sound.fx': 'Solo effetti (musica spenta)', 'sound.off': 'Audio spento', 'full.title': 'Schermo intero', 'share.label': 'Invita gli amici: copia il link e mandalo in chat', 'share.labelRoom': 'Link d\'invito: si apre già col codice', 'share.copy': 'Copia', 'share.copied': 'Copiato ✓', 'qr.title': 'Inquadra per giocare', 'qr.hint': 'Inquadra con la fotocamera del telefono, scrivi il tuo nome e premi Unisciti.', 'qr.close': 'Chiudi', 'share.toastGame': 'Link copiato! Incollalo in chat per invitare i tuoi amici.', 'share.toastRoom': 'Invito copiato! Chi lo apre trova già il codice della gara.', 'share.text': 'Vieni a giocare a Doodle Wheels con me!', 'share.codeText': 'Vieni a correre con me a Doodle Wheels! Codice gara:', 'share.fromLink': 'Codice dal link: aggiungi il tuo nome e premi Unisciti.',
+      'menu.credit': 'Ideato e sviluppato da', 'menu.sub': 'Disegna la tua ruota, sfida i tuoi amici<br>e batti il tuo miglior tempo.',
+      'menu.name': 'Il tuo nome', 'menu.name.ph': 'Inserisci il nome...', 'menu.host': 'Crea Nuova Gara', 'share.btn': 'Invita', 'sound.all': 'Musica ed effetti', 'sound.fx': 'Solo effetti (musica spenta)', 'sound.off': 'Audio spento', 'full.title': 'Schermo intero', 'share.label': 'Invita gli amici: copia il link e mandalo in chat', 'share.labelRoom': 'Link d\'invito: si apre già col codice', 'share.copy': 'Copia', 'share.copied': 'Copiato ✓', 'qr.title': 'Inquadra per giocare', 'qr.hint': 'Inquadra con la fotocamera del telefono, scrivi il tuo nome e premi Unisciti.', 'qr.close': 'Chiudi', 'share.toastGame': 'Link copiato! Incollalo in chat per invitare i tuoi amici.', 'share.toastRoom': 'Invito copiato! Chi lo apre trova già il codice della gara.', 'share.text': 'Vieni a giocare a WobbleBike con me!', 'share.codeText': 'Vieni a correre con me a WobbleBike! Codice gara:', 'share.fromLink': 'Codice dal link: aggiungi il tuo nome e premi Unisciti.',
       'menu.code.ph': 'CODICE', 'menu.join': 'Unisciti', 'menu.rejoin': 'Rientra nella stanza', 'net.offline': 'Assente · può rientrare', 'net.raceStarted': 'La gara è già iniziata. Puoi rientrare solo se eri già in questa stanza.', 'net.sessionMoved': 'La tua partita è aperta in un’altra scheda o dispositivo.',
       'menu.err.name': 'Nome richiesto.', 'menu.err.namecode': 'Nome e codice (4 lettere) richiesti.', 'menu.err.net': 'Errore di rete.',
       'lobby.code': 'Codice della gara', 'lobby.share': 'Condividi questo codice per far entrare altri giocatori.',
@@ -43,7 +43,7 @@ const I18n = (() => {
       'err.server': 'Impossibile contattare il server di gioco. Controlla la connessione e riprova.',
       'err.host': 'Impossibile raggiungere l\'host. Controlla che entrambi siate connessi a internet e riprova (reti molto diverse, es. WiFi e 4G, a volte richiedono qualche secondo in più).',
       'err.full': 'La gara è già piena ({n} giocatori).',
-      'doc.title': 'Doodle Wheels — corsa online',
+      'doc.title': 'WobbleBike — corsa online',
     },
     en: {
       'race.ring':'Ring cleared!',
@@ -64,8 +64,8 @@ const I18n = (() => {
       'race.timedLaunch': 'Nice timing!', 'race.launchCue': 'JUMP',
       'res.launchOne': '1 well-timed jump', 'res.launchMany': '{n} well-timed jumps',
       'draw.firstTip': 'Draw a loop in one stroke, closing it near the starting point. Irregular wheels can help over certain obstacles.', 'res.newBest': 'New personal best', 'res.best': 'Your best on this track', 
-      'menu.credit': 'Designed & built by', 'menu.sub': 'Draw your wheel and take on dynamic obstacles.<br>Challenge up to 4 friends in real time (5 players in total).',
-      'menu.name': 'Your name', 'menu.name.ph': 'Enter your name...', 'menu.host': 'Create New Race', 'share.btn': 'Invite', 'sound.all': 'Music and effects', 'sound.fx': 'Effects only (music off)', 'sound.off': 'Sound off', 'full.title': 'Full screen', 'share.label': 'Invite friends: copy the link and send it in a chat', 'share.labelRoom': 'Invite link: opens with the code filled in', 'share.copy': 'Copy', 'share.copied': 'Copied ✓', 'qr.title': 'Scan to play', 'qr.hint': 'Scan with your phone camera, type your name and press Join.', 'qr.close': 'Close', 'share.toastGame': 'Link copied! Paste it in a chat to invite your friends.', 'share.toastRoom': 'Invite copied! Whoever opens it finds the race code already filled in.', 'share.text': 'Come play Doodle Wheels with me!', 'share.codeText': 'Come race me in Doodle Wheels! Race code:', 'share.fromLink': 'Code from the link: add your name and press Join.',
+      'menu.credit': 'Designed & built by', 'menu.sub': 'Draw your wheel, challenge your friends<br>and beat your best time.',
+      'menu.name': 'Your name', 'menu.name.ph': 'Enter your name...', 'menu.host': 'Create New Race', 'share.btn': 'Invite', 'sound.all': 'Music and effects', 'sound.fx': 'Effects only (music off)', 'sound.off': 'Sound off', 'full.title': 'Full screen', 'share.label': 'Invite friends: copy the link and send it in a chat', 'share.labelRoom': 'Invite link: opens with the code filled in', 'share.copy': 'Copy', 'share.copied': 'Copied ✓', 'qr.title': 'Scan to play', 'qr.hint': 'Scan with your phone camera, type your name and press Join.', 'qr.close': 'Close', 'share.toastGame': 'Link copied! Paste it in a chat to invite your friends.', 'share.toastRoom': 'Invite copied! Whoever opens it finds the race code already filled in.', 'share.text': 'Come play WobbleBike with me!', 'share.codeText': 'Come race me in WobbleBike! Race code:', 'share.fromLink': 'Code from the link: add your name and press Join.',
       'menu.code.ph': 'CODE', 'menu.join': 'Join', 'menu.rejoin': 'Return to room', 'net.offline': 'Away · can rejoin', 'net.raceStarted': 'The race has started. Only returning players can join now.', 'net.sessionMoved': 'Your game is open in another tab or device.',
       'menu.err.name': 'Name required.', 'menu.err.namecode': 'Name and code (4 letters) required.', 'menu.err.net': 'Network error.',
       'lobby.code': 'Race code', 'lobby.share': 'Share this code to let other players join.',
@@ -86,11 +86,11 @@ const I18n = (() => {
       'err.server': 'Unable to reach the game server. Check your connection and try again.',
       'err.host': 'Unable to reach the host. Make sure you are both online and try again (very different networks, e.g. Wi-Fi and 4G, sometimes need a few more seconds).',
       'err.full': 'The race is already full ({n} players).',
-      'doc.title': 'Doodle Wheels — online racing',
+      'doc.title': 'WobbleBike — online racing',
     },
   };
   let lang = 'it';
-  try { const s = localStorage.getItem('dw_lang'); lang = s === 'en' || s === 'it' ? s : ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'); } catch (e) {}
+  try { const s = localStorage.getItem('wb_lang'); lang = s === 'en' || s === 'it' ? s : ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'); } catch (e) {}
   const listeners = [];
   function t(key, vars) {
     let s = (D[lang] && D[lang][key]) || D.it[key] || key;
@@ -104,7 +104,7 @@ const I18n = (() => {
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('lang-btn--on', b.dataset.lang === lang));
     listeners.forEach(f => { try { f(lang); } catch (e) {} });
   }
-  function set(l) { lang = l; try { localStorage.setItem('dw_lang', l); } catch (e) {} apply(); }
+  function set(l) { lang = l; try { localStorage.setItem('wb_lang', l); } catch (e) {} apply(); }
   function init() {
     document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => set(b.dataset.lang)));
     apply();

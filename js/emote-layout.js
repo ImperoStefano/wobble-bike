@@ -1,4 +1,4 @@
-/* Doodle Wheels V20 — emote near visible bikes, edge indicators for off-screen players.
+/* WobbleBike V20 — emote near visible bikes, edge indicators for off-screen players.
  * Pure CSS-pixel layout, shared by desktop/mobile; no dependence on camera zoom.
  */
 const EmoteLayout = (() => {

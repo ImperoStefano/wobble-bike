@@ -1,4 +1,4 @@
-/* Doodle Wheels V28.2 — Antico Egitto, Museum Reference Art Pass.
+/* WobbleBike V28.2 — Antico Egitto, Museum Reference Art Pass.
    Canvas-only art (no offscreen assets/network). All hazard timing is deterministic
    from the track layout and the fixed host physics clock. */
 const EgyptWorld = (() => {

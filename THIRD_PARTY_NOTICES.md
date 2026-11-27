@@ -1,4 +1,4 @@
-# Dipendenze e verifica dei diritti — Doodle Wheels
+# Dipendenze e verifica dei diritti — WobbleBike
 
 Le seguenti dipendenze JavaScript sono caricate dal file `index.html` da CDN e **non diventano di proprietà del progetto**:
 
@@ -15,5 +15,6 @@ Controllare e rispettare le condizioni di licenza dei singoli progetti prima del
 - `audio/musica.mp3`: verificare autore, fonte, licenza e diritti d'uso pubblico prima del rilascio.
 - `img/` e relativi sottoinsiemi: distinguere gli asset originali da quelli eventualmente realizzati da altri, verificarne le autorizzazioni e conservare la documentazione della provenienza.
 - Font caricati da Google Fonts: rispettare le relative licenze.
+- Logo WobbleBike (`index.html`): le lettere sono tracciati SVG ricavati dal font **Kalam** (Indian Type Foundry), distribuito con licenza SIL Open Font License 1.1, che consente di incorporare i contorni in un logo.
 
 Questa tabella **non certifica** la titolarità o la regolarità degli asset inclusi. Non è stata fornita documentazione sufficiente per attestarlo.

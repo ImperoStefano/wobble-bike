@@ -7,7 +7,7 @@
  */
 const PLAYER_COLORS = ['#e8462a', '#2b5fde', '#ffd23f', '#39a845', '#8e44c7'];
 const MAX_PLAYERS = 5;
-const ROOM_PREFIX = 'doodlewheels-';
+const ROOM_PREFIX = 'wobblebike-';
 
 // Config ICE esplicita: senza questa, PeerJS usa comunque un suo TURN gratuito di default,
 // ma è condiviso da chiunque usi la libreria nel mondo ed è spesso lento o non disponibile.

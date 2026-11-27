@@ -1,5 +1,5 @@
 /*
- * Doodle Wheels V19 — World signatures. Pure Canvas layer on top of the local
+ * WobbleBike V19 — World signatures. Pure Canvas layer on top of the local
  * illustrated backdrops and below the collision terrain. No physics, no RNG,
  * no network resources; the three neon scenes share a small reusable sprite cache. All animation is deterministic
  * by world camera position and elapsed race time.

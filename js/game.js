@@ -157,14 +157,14 @@
   const dailyDay = Math.floor(Date.now() / 86400000);
   const ghostControl = document.getElementById('ghost-control');
   const ghostVisible = document.getElementById('ghost-visible');
-  try { ghostVisible.checked = localStorage.getItem('dw_show_ghost') !== 'off'; } catch (_) {}
+  try { ghostVisible.checked = localStorage.getItem('wb_show_ghost') !== 'off'; } catch (_) {}
   ghostVisible.addEventListener('change', () => {
-    try { localStorage.setItem('dw_show_ghost', ghostVisible.checked ? 'on' : 'off'); } catch (_) {}
+    try { localStorage.setItem('wb_show_ghost', ghostVisible.checked ? 'on' : 'off'); } catch (_) {}
   });
   let ghostRun = false, ghostClock = null, ghostResultKey = '', ghostDelta = 0;
   function courseKey() {
     const mode = crazy ? 'crazy-' + Object.keys(wheels).length : 'normal';
-    const version = {neon:'dw_best_neon_v41', atlantis:'dw_best_v43', enchanted:'dw_best_v43'}[currentWorld] || 'dw_best_v39';
+    const version = {neon:'wb_best_neon_v41', atlantis:'wb_best_v43', enchanted:'wb_best_v43'}[currentWorld] || 'wb_best_v39';
     const echo = Terrain.STUTTER;
     const track = (currentLayout || []).join('-') + (echo ? '~s1-' + echo.start + '-' + echo.period + '-' + echo.repeats : '');
     return [version, currentWorld, mode, Terrain.SEASON.key, track].join('_');
@@ -172,7 +172,7 @@
   let currentRaceStart = 0, drawDeadline = 0;
   // A room invitation and an unguessable return token survive a closed tab.
   // The host owns the actual race state: nothing about the physics is trusted from storage.
-  const REJOIN_STORAGE = 'dw_room_resume_v260';
+  const REJOIN_STORAGE = 'wb_room_resume_v260';
   function readRejoin() {
     try { const s = JSON.parse(localStorage.getItem(REJOIN_STORAGE) || 'null');
       return s && /^[A-Z]{4}$/.test(s.code) && /^[A-Za-z0-9_-]{16,100}$/.test(s.token) &&
@@ -219,7 +219,7 @@
   }
   document.getElementById('leave-daily').addEventListener('click', dailyMenu);
   document.getElementById('btn-daily').addEventListener('click', () => {
-    try { sessionStorage.setItem('dw_solo_name', els.name.value.trim()); } catch (_) {}
+    try { sessionStorage.setItem('wb_solo_name', els.name.value.trim()); } catch (_) {}
     const url = new URL(location.href); url.search = '?daily=1'; url.hash = '';
     location.assign(url.href);
   });
@@ -235,12 +235,12 @@
   function shareToast(key) { const t = document.getElementById('share-toast'); if (!t) return; t.textContent = I18n.t(key); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); }
   async function shareLink(code) {
     const url = gameUrl(code), text = I18n.t(code ? 'share.codeText' : 'share.text') + (code ? ' ' + code : ''), key = code ? 'share.toastRoom' : 'share.toastGame';
-    try { if (navigator.share) { await navigator.share({ title: 'Doodle Wheels', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { if (navigator.share) { await navigator.share({ title: 'WobbleBike', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(text + '\n' + url); shareToast(key); return; } catch (e) {}
     try { const ta = document.createElement('textarea'); ta.value = text + '\n' + url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); if (ok) { shareToast(key); return; } } catch (e) {}
     window.prompt('Link', url);
   }
-  window.addEventListener('dw-sound-mode', e => shareToast('sound.' + e.detail));
+  window.addEventListener('wb-sound-mode', e => shareToast('sound.' + e.detail));
   els.btnShare = document.getElementById('btn-share');
   // dal menu: link del gioco; in lobby: invito con il codice della gara
   if (els.btnShare) els.btnShare.addEventListener('click', () => shareLink(els.lobby.classList.contains('screen--active') ? els.roomCode.textContent.trim() : ''));
@@ -836,11 +836,11 @@
   const firstTip = document.getElementById('draw-first-tip');
   if (document.getElementById('draw-first-tip-close')) document.getElementById('draw-first-tip-close').addEventListener('click', () => {
     if (firstTip) firstTip.hidden = true;
-    try { localStorage.setItem('dw_draw_tip_seen', '1'); } catch (_) {}
+    try { localStorage.setItem('wb_draw_tip_seen', '1'); } catch (_) {}
   });
   function enterDrawPhase(deadline) {
     PostcardExport.clear();
-    if (firstTip) { try { firstTip.hidden = localStorage.getItem('dw_draw_tip_seen') === '1'; }
+    if (firstTip) { try { firstTip.hidden = localStorage.getItem('wb_draw_tip_seen') === '1'; }
       catch (_) { firstTip.hidden = false; } }
     requestWakeLock();
     if (Net.isHost) Net.setPhase('draw');
@@ -1766,7 +1766,7 @@
     const mir = me.dir === -1; if (mir !== pst.mirrored) { pst.mirrored = mir; setMirrorView(mir); }
   }
 
-  window.__dw = { racers: () => latestRacers, portals: () => pst, trails, meta: () => raceMeta, drawFinalTrace };   // solo per i test
+  window.__wb = { racers: () => latestRacers, portals: () => pst, trails, meta: () => raceMeta, drawFinalTrace };   // solo per i test
   // ---- Lentezza: la propria bici va piano per un po' → lampeggia e il pulsante suggerisce di cambiare forma ----
   // px/tick (60 Hz): con il motore al massimo si sta sopra 5; sotto 2.4 si arranca (fango, salita, forma sbagliata). Isteresi per non sfarfallare.
   const SLOW_ON = 2.4, SLOW_OFF = 3.6, SLOW_HOLD_MS = 1500, SLOW_FREE_MS = 12000;   // nei primi 12 s dal VIA mai: all inizio si parte da fermi e non ha senso consigliare un'altra ruota
@@ -1950,8 +1950,8 @@
       if (renderFault) renderFault.hidden = true;
     } catch (e) {
       drawErrorStreak++;
-      window.__dwLastRenderError = String(e && (e.stack || e.message) || e);
-      if (drawErrs++ < 5) { try { console.error('[Doodle Wheels] rendering', e); } catch (_) {} }
+      window.__wbLastRenderError = String(e && (e.stack || e.message) || e);
+      if (drawErrs++ < 5) { try { console.error('[WobbleBike] rendering', e); } catch (_) {} }
       // NEVER call ctx2d.reset() here: it clears the entire frame to white.
       // Keep the last visible frame and show recovery controls on repeat failure.
       if (renderFault && drawErrorStreak >= 3) renderFault.hidden = false;
@@ -2501,10 +2501,10 @@
       enterDrawPhase();
     } else location.reload();
   }); function escapeHtml(str) { return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); } els.code.addEventListener('input', () => els.code.value = els.code.value.toUpperCase());
-  document.body.dataset.screen = 'menu'; I18n.init(); applyInvite(); updateRejoinButton(); const lastRoom = readRejoin(); if (lastRoom && !els.code.value) els.code.value = lastRoom.code; if (lastRoom && !els.name.value) els.name.value = lastRoom.name; if (typeof Sfx !== 'undefined') Sfx.init(); window.__dwBootReady = true;
+  document.body.dataset.screen = 'menu'; I18n.init(); applyInvite(); updateRejoinButton(); const lastRoom = readRejoin(); if (lastRoom && !els.code.value) els.code.value = lastRoom.code; if (lastRoom && !els.name.value) els.name.value = lastRoom.name; if (typeof Sfx !== 'undefined') Sfx.init(); window.__wbBootReady = true;
   if (dailyMode) {
     let name = '';
-    try { name = sessionStorage.getItem('dw_solo_name') || ''; } catch (_) {}
+    try { name = sessionStorage.getItem('wb_solo_name') || ''; } catch (_) {}
     Net.solo(name || I18n.t('daily.pilot'));
     const course = Terrain.dailyCourse(dailyDay);
     currentWorld = course.world; currentLayout = course.layout; keepTrack = true;

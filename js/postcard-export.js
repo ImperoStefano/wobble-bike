@@ -24,7 +24,7 @@ const PostcardExport = (() => {
     clear();
     current = { world, draw };
     const version = revision;
-    const filename = 'Doodle-Wheels-' + world + '.png';
+    const filename = 'WobbleBike-' + world + '.png';
     status.textContent = I18n.t('card.preparing');
     try {
       const canvas = document.createElement('canvas');

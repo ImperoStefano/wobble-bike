@@ -1882,7 +1882,7 @@ const Scenery = (() => {
       ctx.strokeStyle = 'rgba(245,81,208,0.75)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-330, -188); ctx.lineTo(350, -188); ctx.stroke();
       // central holographic billboard
       ctx.fillStyle = 'rgba(11,18,48,0.9)'; ctx.fillRect(-66, -335, 132, 72); ctx.strokeStyle = '#67f6f0'; ctx.lineWidth = 3; ctx.strokeRect(-66, -335, 132, 72);
-      ctx.shadowBlur = 15; ctx.shadowColor = '#ee5ac9'; ctx.fillStyle = '#f77bdc'; ctx.font = '900 32px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('DW', 0, -299); ctx.shadowBlur = 0;
+      ctx.shadowBlur = 15; ctx.shadowColor = '#ee5ac9'; ctx.fillStyle = '#f77bdc'; ctx.font = '900 32px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('WB', 0, -299); ctx.shadowBlur = 0;
       // elevated maglev and moving cabin
       const railY = -128, trainX = -145 + ((now * 34 + n * 61) % 290);
       ctx.strokeStyle = 'rgba(91,239,247,0.78)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-370, railY); ctx.lineTo(370, railY); ctx.stroke();

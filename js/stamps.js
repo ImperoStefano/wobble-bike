@@ -190,7 +190,7 @@ const RouteStamps = (() => {
       c.font = 'bold 78px system-ui'; c.lineWidth = 11; c.strokeText(t, tx - 24, 341); c.fillText(t, tx - 24, 341); c.textAlign = 'left';
     }
     c.restore();
-    c.fillStyle = ink; c.font = 'bold 20px system-ui'; c.fillText('DOODLE WHEELS',48,401);
+    c.fillStyle = ink; c.font = 'bold 20px system-ui'; c.fillText('WOBBLEBIKE',48,401);
     c.font = 'bold 43px system-ui'; c.fillText(racer.name,46,461,470);
     if (racer.finished) { c.font = '24px system-ui'; c.fillText((racer.finishTime/1000).toFixed(2)+' s',49,494); }
     c.strokeStyle = ink; c.lineWidth = 2; c.setLineDash([3,8]); c.beginPath(); c.moveTo(678,382); c.lineTo(678,496); c.stroke(); c.setLineDash([]);

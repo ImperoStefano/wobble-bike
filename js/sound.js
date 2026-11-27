@@ -4,7 +4,7 @@
 // Tutto passa da un filtro che taglia gli acuti e da un riverbero leggero: niente onde quadre o a dente di sega, niente fruscii aspri.
 // Parte solo dopo il primo tocco (regola dei browser mobili) e si spegne col pulsante audio; la scelta resta salvata (localStorage).
 const Sfx = (() => {
-  const KEY = 'dw_sound';
+  const KEY = 'wb_sound';
   let ctx = null, master = null, sfxBus = null, musBus = null, rev = null, noiseBuf = null, muted = false, mode = 'all', roll = null, lastSplash = 0, lastBump = 0, lastLand = 0, lastClick = 0;
   try { const v = localStorage.getItem(KEY); mode = v === 'off' ? 'off' : v === 'fx' ? 'fx' : 'all'; muted = mode === 'off'; } catch (e) {}
   const MASTER = 0.5, MUSIC = { calm: 0.7, drive: 0.32 };   // le sezioni calme del file sono già alzate di 6 dB (−19 LUFS contro −15 della gara): con questi guadagni escono a circa −25 / −26 LUFS, sotto gli effetti forti
@@ -340,7 +340,7 @@ const Sfx = (() => {
     if (master) master.gain.setTargetAtTime(muted ? 0 : MASTER, ctx.currentTime, 0.05);
     if (musBus) musBus.gain.setTargetAtTime(m === 'all' ? MUSIC[mus.want === 'race' ? 'drive' : 'calm'] : 0, ctx.currentTime, 0.08);
     if (m === 'all') musicStart(); else musicStop();
-    paintBtn(); try { window.dispatchEvent(new CustomEvent('dw-sound-mode', { detail: m })); } catch (e) {}
+    paintBtn(); try { window.dispatchEvent(new CustomEvent('wb-sound-mode', { detail: m })); } catch (e) {}
   }
   const setMuted = m => setMode(m ? 'off' : 'all');
   function init() {

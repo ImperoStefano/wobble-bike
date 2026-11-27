@@ -1,4 +1,4 @@
-/* Doodle Wheels V34 — purely visual mummy-linen release.
+/* WobbleBike V34 — purely visual mummy-linen release.
    The authoritative host retains the cursed rear-wheel collider. This animation
    runs only on clients and cannot affect speed, physics, or multiplayer state. */
 const CurseFx = (() => {

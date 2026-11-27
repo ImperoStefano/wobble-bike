@@ -1,6 +1,6 @@
 // The rival is a recording of a finished race. Its clock is the host race clock.
 const RaceGhost = (() => {
-  const STORAGE = 'dw_ghost_v1';
+  const STORAGE = 'wb_ghost_v1';
   const INTERVAL = 120, MAX_GAP = 600, MAX_TIME = 15 * 60 * 1000;
   const MAX_ROWS = 10000, MAX_TRACKS = 6, MAX_CHARS = 1400000;
   const fields = ['x','y','angle','fwX','fwY','fwAngle','rwX','rwY','rwAngle','sc'];

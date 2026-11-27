@@ -1,4 +1,4 @@
-/* Doodle Wheels V24 — ostacoli realmente solidi e animati.
+/* WobbleBike V24 — ostacoli realmente solidi e animati.
  * Il percorso è deterministico (Terrain.DYNAMIC_OBSTACLES); Matter.js risolve
  * le collisioni SOLTANTO sull'host. I client ridisegnano le stesse traiettorie.
  */
